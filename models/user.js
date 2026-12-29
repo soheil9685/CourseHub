@@ -1,4 +1,4 @@
-import mongoose, { Model , models , Schema } from "mongoose";
+import { model , models , Schema } from "mongoose";
 
 const userSchema = new Schema({
     phone: {
@@ -11,8 +11,7 @@ const userSchema = new Schema({
         type: String,
         default: null,
         lowercase: true,
-        trim: true,
-        unique: true
+        trim: true
     },
     name: {
         type: String,
