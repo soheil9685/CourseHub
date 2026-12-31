@@ -1,4 +1,5 @@
 "use client"
+import OtpInputs from "@/components/OtpInputs/OtpInputs"
 import { ArrowLeft, LoaderCircle } from "lucide-react"
 import { useState } from "react"
 import toast from "react-hot-toast"
@@ -89,6 +90,7 @@ export default function AuthPage() {
                         </div>
                         <p className="text-sm text-[#73796F]">کد تایید برای شماره {phone} ارسال شد</p>
                         <h3 className="text-xl">کد تایید را وارد کنید</h3>
+                        <OtpInputs />
                         <p className="text-sm text-[#73796F] text-center">ارسال مجدد کد تایید</p>
                     </>
                 )}
