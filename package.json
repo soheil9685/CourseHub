@@ -9,10 +9,12 @@
   },
   "dependencies": {
     "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.97.0",
     "mongoose": "^9.13.7",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hot-toast": "^2.6.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
