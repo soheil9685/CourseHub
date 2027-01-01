@@ -47,7 +47,8 @@ const userSchema = new Schema({
         type: Date
     },
     refreshToken: {
-        type: String
+        type: String,
+        required: true
     },
 } , {timestamps: true})
 
