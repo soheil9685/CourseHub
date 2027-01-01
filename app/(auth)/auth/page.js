@@ -131,6 +131,8 @@ export default function AuthPage() {
 
             if (data.success) {
                 toast.success(data.message)
+                // Redirect
+                window.location.href = data.redirectTo
             } else {
                 toast.error(data.message)
             }
