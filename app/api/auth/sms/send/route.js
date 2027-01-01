@@ -6,19 +6,17 @@ export async function POST(req) {
     try {
         const { phone } = await req.json()
 
-        console.log(phone)
-
         // Phone validation
         if (!phone) {
             return NextResponse.json(
-                { success: false, message: "Phone number is required" },
+                { success: false, message: "شماره تلفن الزامی می باشد" },
                 { status: 400 }
             )
         }
 
         if (!/^09\d{9}$/.test(phone)) {
             return NextResponse.json(
-                { success: false, message: "Invalid phone number format" },
+                { success: false, message: "فرمت شماره تلفن اشتباه است" },
                 { status: 400 }
             )
         }
@@ -30,7 +28,7 @@ export async function POST(req) {
         const user = await User.findOne({ phone })
         if (user && user.otp.expiresAt > new Date()) {
             return NextResponse.json(
-                { success: false, message: "OTP code has sent. Please wait before requesting again." },
+                { success: false, message: "کد تایید ارسال شده است. لطفا منتظر بمانید" },
                 { status: 429 }
             )
         }
@@ -71,12 +69,12 @@ export async function POST(req) {
             }
 
             return NextResponse.json(
-                { success: true, message: "OTP code sent" },
+                { success: true, message: "کد تایید ارسال شد" },
                 { status: 200 }
             )
         } else {
             return NextResponse.json(
-                { success: false, message: "Faild to send OTP" },
+                { success: false, message: "خطا در ارسال کد تایید" },
                 { status: 500 }
             )
         }
@@ -85,7 +83,7 @@ export async function POST(req) {
     } catch (error) {
         console.log("ERROR -> ", error)
         return NextResponse.json(
-            { success: false, message: "Server error" },
+            { success: false, message: "خطای سرور" },
             { status: 500 }
         )
     }

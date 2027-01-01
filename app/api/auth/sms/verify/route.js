@@ -11,7 +11,7 @@ export async function POST(req) {
         // OTP code & phone validation
         if (!phone || !otpCode) {
             return NextResponse.json(
-                { success: false, message: "OTP code and phone number is required" },
+                { success: false, message: "کد تایید و شماره تلفن الزامی می باشند" },
                 { status: 400 }
             )
         }
@@ -24,7 +24,7 @@ export async function POST(req) {
 
         if (!user) {
             return NextResponse.json(
-                { success: false, message: "User not found" },
+                { success: false, message: "کاربر یافت نشد" },
                 { status: 404 }
             )
         }
@@ -32,7 +32,7 @@ export async function POST(req) {
         // Check otp code
         if (!otpCode || otpCode != user.otp.code) {
             return NextResponse.json(
-                { success: false, message: "OPT code is wrong" },
+                { success: false, message: "کد تایید اشتباه است" },
                 { status: 401 }
             )
         }
@@ -46,7 +46,7 @@ export async function POST(req) {
             await user.save()
 
             return NextResponse.json(
-                { success: false, message: "OTP code has expired" },
+                { success: false, message: "کد تایید منقضی شده است" },
                 { status: 410 }
             )
         }
@@ -96,7 +96,7 @@ export async function POST(req) {
         return NextResponse.json(
             {
                 success: true,
-                message: "OTP code accepted",
+                message: "کد تایید درست است",
                 redirectTo: user.role === "admin" ? "/admin/dashboard" : "/profile",
                 user: {
                     id: user._id,
@@ -112,7 +112,7 @@ export async function POST(req) {
     } catch (error) {
         console.log("ERROR -> ", error)
         return NextResponse.json(
-            { success: false, message: "Server error" },
+            { success: false, message: "خطای سرور" },
             { status: 500 }
         )
     }

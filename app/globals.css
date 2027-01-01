@@ -5,3 +5,7 @@ body {
   font-family: "Vazirmatn", sans-serif;
   background-color: #F3F1E9;
 }
+
+.global-shadow{
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
